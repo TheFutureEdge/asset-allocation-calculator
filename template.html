@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asset allocation calculator | Future Edge Group</title>
+<style>
+body{background:#f4f6f8;color:#172f53;font:16px/1.6 system-ui,sans-serif;margin:0}main{max-width:1100px;margin:auto;padding:4vw} h1{font:600 clamp(35px,5vw,58px)/1.15 Georgia,serif;letter-spacing:-.04em;margin:14px 0} main>p,footer{max-width:780px;margin:18px 0 30px}a{color:#274f94} small{font-weight:650;text-transform:uppercase;letter-spacing:.1em}footer{margin-top:36px}
+/*STYLES*/
+</style>
+</head>
+<body>
+<main>
+<small>Future Edge Group · Portfolio balance</small>
+<h1>Asset allocation calculator</h1>
+<p>See how far your portfolio has moved from your targets. Compare using a new contribution alone with buying and selling to reach your chosen mix.</p>
+<noscript>Enable JavaScript to change inputs and save your results.</noscript>
+<div id="app"><!--APP--></div>
+<footer><h2>Can new contributions do all the rebalancing?</h2><p>With $70,000 in stocks and $30,000 in bonds, a 60% stock target would mean reducing stocks by $10,000. Add $10,000 in cash and the new stock target becomes $66,000. Putting the full deposit into bonds leaves stocks at 63.64%. Reaching 60% would still require moving $4,000.</p><p>Multiply the balance after the deposit by each target weight. The exact change is the target value less the current value. The deposit-only calculation splits new money across shortfalls in proportion to their size. It never reduces a holding. Remaining drift is the difference from the target in percentage points.</p>
+<p>Choose your own weights. The example is illustrative. Enter amounts in one currency and set unused rows to zero. Figures allow fractional units and exclude trading costs, taxes and changes in price. Rounding distributes spare cents to the largest fractional remainders.</p><p>Educational illustration only. Keep exported files private.</p>
+<a href="https://github.com/TheFutureEdge/asset-allocation-calculator">Source code</a> · <a href="https://ipulseai.com/tools/asset-allocation-calculator">Open on iPulse AI</a> · <a href="https://www.investor.gov/introduction-investing/investing-basics/glossary/rebalancing">Definition at Investor.gov</a></footer>
+</main>
+<script type="module">
+/*LOGIC*/
+mountCalculator(document.getElementById('app'))
+</script>
+</body>
+</html>

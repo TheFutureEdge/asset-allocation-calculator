@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asset allocation calculator | Future Edge Group</title>
+<style>
+body{background:#f4f6f8;color:#172f53;font:16px/1.6 system-ui,sans-serif;margin:0}main{max-width:1100px;margin:auto;padding:4vw} h1{font:600 clamp(35px,5vw,58px)/1.15 Georgia,serif;letter-spacing:-.04em;margin:14px 0} main>p,footer{max-width:780px;margin:18px 0 30px}a{color:#274f94} small{font-weight:650;text-transform:uppercase;letter-spacing:.1em}footer{margin-top:36px}
+.mix-tool{--accent:#274f94;--ink:#172f53;--mint:#abd6ff;display:grid;grid-template-columns:minmax(320px,0.82fr) minmax(0,1.45fr);gap:20px;color:#1a3141;color-scheme:light;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums;min-width:0}
+.mix-tool *{box-sizing:border-box}
+.mix-tool :is(p,h2,h3,dl,dd){margin:0;line-height:1.45}
+.mix-tool :is(h2,h3,caption){font:680 18px/1.35 system-ui,sans-serif;letter-spacing:-.015em}
+.mix-tool .wealth-controls,.mix-tool .wealth-chart,.mix-tool .wealth-scroll{border:1px solid #d8e2e7;border-radius:18px;background:white;min-width:0;box-shadow:0 5px 24px #172e4010}
+.mix-tool .wealth-controls{align-self:start;padding:clamp(15px,2vw,24px);display:grid;gap:18px}
+.mix-tool p,.mix-tool .wealth-axis{color:#506472;font-size:13px}
+.mix-tool :is(.wealth-scenarios,.wealth-actions,.wealth-legend){display:flex;flex-wrap:wrap;gap:8px}
+.mix-tool button{cursor:pointer;background:#fff;border:1px solid #9db2bd;border-radius:10px;color:var(--accent);padding:8px 11px;min-height:42px;font:650 13px/1.3 system-ui}
+.mix-tool button:hover{background:#eef4f6}
+.mix-tool button[data-export]{background:var(--accent);color:white;border-color:var(--accent);flex:1}
+.mix-tool button:disabled{opacity:.55;cursor:not-allowed}
+.mix-tool .wealth-fields{display:grid;gap:13px}
+.mix-tool label,.mix-tool .wealth-grid{font-size:14px;font-weight:630;display:grid;gap:6px;min-width:0}
+.mix-tool :is(input,textarea){min-width:0;width:100%;max-width:100%;font:500 16px/1.45 system-ui;padding:10px;border:1px solid #9db2bd;border-radius:9px;background:#f9fbfc;color:#152e40;resize:vertical;appearance:textfield}
+.mix-tool input::-webkit-inner-spin-button{appearance:none}
+.mix-tool :focus-visible{outline:3px solid #1175b0;outline-offset:2px}
+.mix-tool .wealth-grid{grid-template-columns:1fr 1.25fr .92fr;align-items:center;font-size:13px;gap:10px 6px}
+.mix-tool .wealth-grid input{padding:9px 5px}
+.mix-tool .wealth-grid strong{font-weight:580}
+.mix-tool .wealth-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mix-tool .wealth-output,.mix-tool [data-results]{min-width:0}
+.mix-tool [data-results]{display:grid;gap:15px;grid-template-columns:minmax(0,1fr)}
+.mix-tool .wealth-lead{background:var(--ink);color:white;padding:clamp(18px,3vw,30px);border-radius:18px;overflow-wrap:anywhere}
+.mix-tool .wealth-lead h3,.mix-tool dt{font:520 14px/1.4 system-ui;color:#e5eff7}
+.mix-tool .wealth-lead>strong{display:block;font:630 clamp(28px,4.4vw,49px)/1.18 system-ui;letter-spacing:-.045em;color:var(--mint);margin:6px 0}
+.mix-tool .wealth-lead p{color:white;font-size:15px}
+.mix-tool dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px;border-top:1px solid #ffffff42;padding-top:16px}
+.mix-tool dd{font-size:17px;font-weight:620}
+.mix-tool .wealth-chart{padding:18px}
+.mix-tool .wealth-axis{display:flex;justify-content:space-between}
+.mix-tool .wealth-drift{display:grid;grid-template-columns:83px 1fr auto;gap:10px;align-items:center;margin:19px 0;font-size:14px}
+.mix-tool .wealth-drift div{height:12px;position:relative;background:#e9eef3;border-radius:4px}
+.mix-tool .wealth-drift i{display:block;height:100%;background:var(--accent);border-radius:4px}
+.mix-tool .wealth-drift u{position:absolute;top:-4px;width:3px;height:20px;background:#a64815;box-shadow:0 0 0 1px white}
+.mix-tool .wealth-scroll{overflow:auto;max-height:365px}
+.mix-tool table{border-collapse:separate;border-spacing:0;font-size:13px;min-width:100%;white-space:nowrap;text-align:right;color:#213949}
+.mix-tool caption{text-align:left;padding:16px;position:sticky;left:0;width:max-content}
+.mix-tool :is(th,td){padding:11px 13px;border-top:1px solid #e3e9ec;text-align:right}
+.mix-tool th:first-child{text-align:left;position:sticky;left:0;background:white}
+.mix-tool thead th,.mix-tool thead th:first-child{position:sticky;top:0;background:#eaf0f4;z-index:1}
+.mix-tool thead th:first-child{z-index:2}
+.mix-tool .wealth-status{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.mix-tool .wealth-error{border-left:4px solid #b5471b;background:#fff3e8;color:#7c2e10;padding:18px}
+@media(max-width:800px){.mix-tool{grid-template-columns:minmax(0,1fr);gap:14px}.mix-tool .wealth-controls{gap:14px}.mix-tool .wealth-drift{grid-template-columns:1fr auto}.mix-tool .wealth-drift div{grid-column:1/-1;grid-row:2}.mix-tool .wealth-lead dl{grid-template-columns:1fr 1fr}.mix-tool .wealth-grid{grid-template-columns:1fr 1.25fr .92fr}}
+
+</style>
+</head>
+<body>
+<main>
+<small>Future Edge Group · Portfolio balance</small>
+<h1>Asset allocation calculator</h1>
+<p>See how far your portfolio has moved from your targets. Compare using a new contribution alone with buying and selling to reach your chosen mix.</p>
+<noscript>Enable JavaScript to change inputs and save your results.</noscript>
+<div id="app"><div class="mix-tool"><div class="wealth-controls">
+    <h2>Try a scenario</h2><div class="wealth-scenarios"><button type="button" data-scenario="0">New deposit</button><button type="button" data-scenario="1">Five assets</button><button type="button" data-scenario="2">No deposit</button></div>
+    <div class="wealth-fields"><label>New contribution ($)<input type="number" autocomplete="off" inputmode="decimal" step="any" name="contribution" value="10000" aria-label="New contribution ($)" required></label><div class="wealth-grid"><span>Asset</span><span>Value ($)</span><span>Target %</span><strong>Stocks</strong><input type="number" autocomplete="off" inputmode="decimal" step="any" name="b0" value="70000" aria-label="Stocks value" required><input type="number" autocomplete="off" inputmode="decimal" step="any" name="w0" value="60" aria-label="Stocks target %" required><strong>Bonds</strong><input type="number" autocomplete="off" inputmode="decimal" step="any" name="b1" value="30000" aria-label="Bonds value" required><input type="number" autocomplete="off" inputmode="decimal" step="any" name="w1" value="40" aria-label="Bonds target %" required><strong>Cash</strong><input type="number" autocomplete="off" inputmode="decimal" step="any" name="b2" value="0" aria-label="Cash value" required><input type="number" autocomplete="off" inputmode="decimal" step="any" name="w2" value="0" aria-label="Cash target %" required><strong>Real estate</strong><input type="number" autocomplete="off" inputmode="decimal" step="any" name="b3" value="0" aria-label="Real estate value" required><input type="number" autocomplete="off" inputmode="decimal" step="any" name="w3" value="0" aria-label="Real estate target %" required><strong>Other</strong><input type="number" autocomplete="off" inputmode="decimal" step="any" name="b4" value="0" aria-label="Other value" required><input type="number" autocomplete="off" inputmode="decimal" step="any" name="w4" value="0" aria-label="Other target %" required></div><p>Targets must total 100%. Count new money only once, outside current cash.</p></div>
+    <div class="wealth-actions"><button type="button" data-export>Download CSV</button><button type="button" data-reset>Reset</button></div>
+    <p>Calculated on this device. The CSV contains your figures.</p></div>
+    <div class="wealth-output"><div role="status" aria-atomic="true" class="wealth-status"></div>
+    <div data-results><div class="wealth-lead"><h3>Portfolio after deposit</h3><strong>$110,000.00</strong><p>$4,000.00 in sales would be needed to match your targets.</p>
+    <dl><div><dt>Starting value</dt><dd>$100,000.00</dd></div><div><dt>New money</dt><dd>$10,000.00</dd></div><div><dt>Largest gap</dt><dd>3.64 pp</dd></div></dl></div><div class="wealth-chart"><h3>Deposit only vs target</h3><div class="wealth-drift"><b>Stocks</b><div><i style="width:63.63636363636363%"></i><u style="left:60%"></u></div><span>63.64% / 60%</span></div><div class="wealth-drift"><b>Bonds</b><div><i style="width:36.36363636363637%"></i><u style="left:40%"></u></div><span>36.36% / 40%</span></div><p>Bars show weights after additions. Markers show targets. The largest gap is measured in percentage points.</p></div><div class="wealth-scroll" role="region" tabindex="0" aria-label="Two ways to rebalance"><table>
+    <caption>Two ways to rebalance</caption><thead><tr><th scope="col">Asset</th><th scope="col">Current %</th><th scope="col">Deposit only</th><th scope="col">After deposit</th><th scope="col">Target value</th><th scope="col">Exact change</th></tr></thead>
+    <tbody><tr><th scope="row">Stocks</th><td>70.00%</td><td>$0.00</td><td>$70,000.00</td><td>$66,000.00</td><td>-$4,000.00</td></tr><tr><th scope="row">Bonds</th><td>30.00%</td><td>$10,000.00</td><td>$40,000.00</td><td>$44,000.00</td><td>$14,000.00</td></tr></tbody></table></div><p>Choose one approach. Deposit only splits new money without selling. Exact change includes the deposit and any sales, shown as negative amounts.</p></div></div></div></div>
+<footer><h2>Can new contributions do all the rebalancing?</h2><p>With $70,000 in stocks and $30,000 in bonds, a 60% stock target would mean reducing stocks by $10,000. Add $10,000 in cash and the new stock target becomes $66,000. Putting the full deposit into bonds leaves stocks at 63.64%. Reaching 60% would still require moving $4,000.</p><p>Multiply the balance after the deposit by each target weight. The exact change is the target value less the current value. The deposit-only calculation splits new money across shortfalls in proportion to their size. It never reduces a holding. Remaining drift is the difference from the target in percentage points.</p>
+<p>Choose your own weights. The example is illustrative. Enter amounts in one currency and set unused rows to zero. Figures allow fractional units and exclude trading costs, taxes and changes in price. Rounding distributes spare cents to the largest fractional remainders.</p><p>Educational illustration only. Keep exported files private.</p>
+<a href="https://github.com/TheFutureEdge/asset-allocation-calculator">Source code</a> · <a href="https://ipulseai.com/tools/asset-allocation-calculator">Open on iPulse AI</a> · <a href="https://www.investor.gov/introduction-investing/investing-basics/glossary/rebalancing">Definition at Investor.gov</a></footer>
+</main>
+<script type="module">
+// Use the largest remainder method twice so each scenario balances to the cent.
+// BigInt keeps products exact for large portfolios. Ties follow the input order.
+function distribute(cents, weights) {
+  if (!cents) return weights.map(() => 0)
+  const sum = BigInt(weights.reduce((a,b) => a+b, 0))
+  const numerators = weights.map(w => BigInt(w)*BigInt(cents))
+  const out = numerators.map(n => Number(n / sum))
+  const remainders = numerators.map((n,i) => ({i, r:Number(n % sum)}))
+  remainders.sort((a,b) => b.r - a.r || a.i - b.i)
+  const left = cents - out.reduce((a,b) => a + b, 0)
+  for (let i = 0; i < left; i++) out[remainders[i].i]++
+  return out
+}
+function cents(value, max) {
+  const scaled = Math.round(value * 100)
+  if (!Number.isFinite(value) || value < 0 || value > max || value !== scaled / 100)
+    throw new RangeError('Use nonnegative amounts up to 1 billion and weights up to 100%, with at most two decimals.')
+  return scaled
+}
+/** Weights are percentage points. Negative trade values denote reductions. */
+function calculate({ balances, weights, contribution = 0 } = {}) {
+  if (!Array.isArray(balances) || !Array.isArray(weights) || balances.length < 2 ||
+      balances.length > 100 || balances.length !== weights.length)
+    throw new RangeError('Provide a balance and target for each of 2 to 100 assets.')
+  const holdings = Array.from(balances, x => cents(x,1e9))
+  const bp = Array.from(weights, x => cents(x,100))
+  const sum = values => values.reduce((a,b) => a+b,0)
+  if (sum(bp) !== 10000) throw new RangeError('Target weights add up to ' + (sum(bp)/100).toFixed(2) + '%. Adjust them to total 100%.')
+  const deposit = cents(contribution,1e9)
+  const start = sum(holdings)
+  const total = start + deposit
+  if (!total) throw new RangeError('Enter a balance or a new contribution.')
+  const targets = distribute(total, bp)
+  const trades = targets.map((target,i) => target - holdings[i])
+  const additions = distribute(deposit, trades.map(t => Math.max(t,0)))
+  const rows = holdings.map((value,i) => ({
+    position:i+1, balance:value/100, currentWeight:start ? 100*value/start : 0,
+    targetWeight:bp[i]/100, target:targets[i]/100,
+    trade:trades[i]/100, addOnly:additions[i]/100, afterDeposit:(value + additions[i])/100,
+    afterWeight:100*(value + additions[i])/total,
+    driftPoints:100*(value + additions[i])/total - bp[i]/100
+  }))
+  return { startingValue:start/100, total:total/100, contribution, sales:sum(trades.map(t => Math.max(0,-t)))/100,
+    maxDrift:Math.max(...rows.map(r => Math.abs(r.driftPoints))), rows }
+}
+
+
+
+const money = (n,precise=false) => n.toLocaleString('en-US', {style:'currency',currency:'USD',maximumFractionDigits:precise ? 6 : 2})
+const decimal = n => n.toLocaleString('en-US',{maximumFractionDigits:8})
+function input(key,label,value,compact=false) {
+  const field = `<input type="number" autocomplete="off" inputmode="decimal" step="any" name="${key}" value="${value}" aria-label="${label}" required>`
+  return compact ? field : '<label>'+label+field+'</label>'
+}
+function summary(label,amount,sub,details) {
+  return `<div class="wealth-lead"><h3>${label}</h3><strong>${amount}</strong><p>${sub}</p>
+    <dl>${details.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')}</dl></div>`
+}
+function table(caption,labels,rows) {
+  return `<div class="wealth-scroll" role="region" tabindex="0" aria-label="${caption}"><table>
+    <caption>${caption}</caption><thead><tr>${labels.map(x=>'<th scope="col">'+x+'</th>').join('')}</tr></thead>
+    <tbody>${rows.map(row=>'<tr><th scope="row">'+row[0]+'</th>'+row.slice(1).map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')}</tbody></table></div>`
+}
+
+const groups = ['Stocks','Bonds','Cash','Real estate','Other']
+const make = (amounts, targets, contribution) => Object.assign({contribution},...groups.map((_,i) =>
+  ({['b'+i]:amounts[i], ['w'+i]:targets[i]})))
+const examples = [
+  ['New deposit', make([70000,30000,0,0,0],[60,40,0,0,0],10000)],
+  ['Five assets', make([36500,11200,4000,5000,3300],[50,25,10,10,5],2500)],
+  ['No deposit', make([48000,20000,12000,0,0],[55,35,10,0,0],0)]
+]
+function fields(d) {
+  return input('contribution','New contribution ($)',d.contribution)+
+    '<div class="wealth-grid"><span>Asset</span><span>Value ($)</span><span>Target %</span>'+
+    groups.map((group,i)=>'<strong>'+group+'</strong>'+input('b'+i,group+' value',d['b'+i],true)+input('w'+i,group+' target %',d['w'+i],true)).join('')+
+    '</div><p>Targets must total 100%. Count new money only once, outside current cash.</p>'
+}
+function parse(read) {
+  return { balances:groups.map((g,i)=>read.num('b'+i)), weights:groups.map((g,i)=>read.num('w'+i)), contribution:read.num('contribution') }
+}
+function report(r) {
+  const rows = r.rows.map((row,i)=>({...row, asset:groups[i]})).filter(row=>row.balance||row.targetWeight)
+  const bars = rows.map(x=>`<div class="wealth-drift"><b>${x.asset}</b><div><i style="width:${x.afterWeight}%"></i><u style="left:${x.targetWeight}%"></u></div><span>${x.afterWeight.toFixed(2)}% / ${x.targetWeight}%</span></div>`).join('')
+  return summary('Portfolio after deposit', money(r.total), r.sales ? money(r.sales)+' in sales would be needed to match your targets.' : 'No sales are needed to match the rounded targets.',
+    [['Starting value', money(r.startingValue)],['New money', money(r.contribution)],['Largest gap',r.maxDrift.toFixed(2)+' pp']])+
+    '<div class="wealth-chart"><h3>Deposit only vs target</h3>'+bars+'<p>Bars show weights after additions. Markers show targets. The largest gap is measured in percentage points.</p></div>'+
+    table('Two ways to rebalance', ['Asset','Current %','Deposit only','After deposit','Target value','Exact change'],
+      rows.map(x=>[x.asset,x.currentWeight.toFixed(2)+'%',money(x.addOnly),money(x.afterDeposit),money(x.target),money(x.trade)]))+
+    '<p>Choose one approach. Deposit only splits new money without selling. Exact change includes the deposit and any sales, shown as negative amounts.</p>'
+}
+function csvRows(r) {
+  return r.rows.map((row,i)=>({asset:groups[i],contribution:r.contribution,...row}))
+}
+
+
+function renderCalculator() {
+  const initial = examples[0][1]
+  const read = {text:key=>String(initial[key]),num:key=>initial[key]}
+  return `<div class="mix-tool"><div class="wealth-controls">
+    <h2>Try a scenario</h2><div class="wealth-scenarios">${examples.map(([name],i)=>'<button type="button" data-scenario="'+i+'">'+name+'</button>').join('')}</div>
+    <div class="wealth-fields">${fields(initial)}</div>
+    <div class="wealth-actions"><button type="button" data-export>Download CSV</button><button type="button" data-reset>Reset</button></div>
+    <p>Calculated on this device. The CSV contains your figures.</p></div>
+    <div class="wealth-output"><div role="status" aria-atomic="true" class="wealth-status"></div>
+    <div data-results>${report(calculate(parse(read)))}</div></div></div>`
+}
+function mountCalculator(root) {
+  const out = root.querySelector('[data-results]')
+  const status = root.querySelector('[role=status]')
+  const download = root.querySelector('[data-export]')
+  const field = key => root.querySelector('[name="'+key+'"]')
+  const read = {
+    text:key=>field(key).value,
+    num:key=>{
+      const node=field(key)
+      if (!Number.isFinite(node.valueAsNumber)) throw new RangeError('Enter a number for '+node.getAttribute('aria-label')+'.')
+      return node.valueAsNumber
+    }
+  }
+  function update() {
+    try {
+      const result = calculate(parse(read))
+      // Every dynamic cell comes from the numeric model or a built-in label.
+      out.innerHTML = report(result)
+      status.textContent = out.querySelector('.wealth-lead').firstElementChild.textContent+' '+out.querySelector('strong').textContent
+      status.className = 'wealth-status'
+      download.disabled = false
+      return result
+    } catch(error) {
+      if (!(error instanceof RangeError)) throw error
+      download.disabled = true
+      status.className = 'wealth-error'
+      status.textContent = error.message
+      out.replaceChildren()
+    }
+  }
+  function click(event) {
+    const button = event.target.closest('button')
+    if (!button || !root.contains(button)) return
+    if (button === download) {
+      const result = update()
+      if (!result) return
+      const rows = csvRows(result)
+      const keys = Object.keys(rows[0])
+      const csv = [keys.join(','),...rows.map(row=>keys.map(key=>row[key]).join(','))].join('\r\n')
+      const a = document.createElement('a')
+      a.href = URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}))
+      a.download = 'asset-allocation-calculator.csv'
+      a.click()
+      setTimeout(()=>URL.revokeObjectURL(a.href), 1000)
+    } else {
+      const data = examples[Number(button.dataset.scenario ?? 0)][1]
+      for (const [key,v] of Object.entries(data)) field(key).value = String(v)
+      update()
+    }
+  }
+  root.addEventListener('input', update)
+  root.addEventListener('click', click)
+  update()
+  return () => {
+    root.removeEventListener('input',update)
+    root.removeEventListener('click',click)
+  }
+}
+
+mountCalculator(document.getElementById('app'))
+</script>
+</body>
+</html>
