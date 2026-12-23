@@ -5,6 +5,16 @@ See how far your portfolio has moved from your targets. Compare using a new cont
 [Use the calculator on iPulse AI](https://ipulseai.com/tools/asset-allocation-calculator) or [download the offline version](https://github.com/TheFutureEdge/asset-allocation-calculator/releases/latest/download/demo.html).
 Save `demo.html` and open it in a browser. The example, model, chart and table run locally. No account, data feed, tracking or server is required. Keep exports private.
 
+## Compare two scenarios
+
+Select **Pin these results** and edit your assumptions. Change the deposit or target weights to compare how much you would have to sell.
+The comparison stays in memory until you clear it or leave the calculator.
+The download still describes the current plan. The module also exports
+`scenarioChanges(current, pinned)` for comparing two calculation results.
+It returns the value, the previous figure and the signed change. A missing
+checkpoint has no numeric change. Dollar amounts use dollars even when
+the underlying model represents a value in cents.
+
 ## Can new contributions do all the rebalancing?
 
 With $70,000 in stocks and $30,000 in bonds, a 60% stock target would mean reducing stocks by $10,000. Add $10,000 in cash and the new stock target becomes $66,000. Putting the full deposit into bonds leaves stocks at 63.64%. Reaching 60% would still require moving $4,000.
